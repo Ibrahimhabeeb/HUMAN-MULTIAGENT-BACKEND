@@ -1,57 +1,36 @@
 # Secure Coding Room — Backend
 
-This repository contains the FastAPI service for the Secure Coding Room study. The frontend and backend run in separate terminals during local development. Start the backend first, then the frontend.
+The backend provides the study API and stores participant sessions. To run the full application, start this service first, then start the frontend in a second terminal using the [frontend README](../human-agent-frontend/README.md).
 
-## Start the project locally (Windows)
-
-### Prerequisites
+## Requirements
 
 - Python 3.13
 - [uv](https://docs.astral.sh/uv/getting-started/installation/)
-- Node.js 24 (needed for the frontend)
-- An API key for the model provider, if you want to use the AI chat features
+- A model-provider API key for AI chat (the app can start without one, but AI replies will not work)
 
-Docker and PostgreSQL are not needed for a local demonstration. The backend uses a local SQLite database by default.
+## Install and start (Windows)
 
-### 1. Install backend dependencies
-
-Open PowerShell in this repository (`code/backend`) and run:
+Open PowerShell in this repository (`code/backend`) and install the dependencies:
 
 ```powershell
 uv sync
 ```
 
-### 2. Configure the AI provider
-
-Create a file named `.env` in this folder and add your provider's model name and API key. For example:
+Create a `.env` file in this folder with your model provider settings. For example:
 
 ```dotenv
 LLM_MODEL=openai:gpt-4.1-mini
-LLM_API_KEY=replace-this-with-your-provider-key
+LLM_API_KEY=your-provider-api-key
 ```
 
-Replace the example key with an active key before starting the app. Keep `.env` private; it is excluded from Git. The web app can open without a key, but AI replies will not work.
-
-### 3. Start the backend
-
-In this PowerShell window, run:
+Keep `.env` private; Git excludes it. Then start the API:
 
 ```powershell
 uv run python main.py
 ```
 
-Leave this window running. The API is available at `http://127.0.0.1:8000`; its readiness check is `http://127.0.0.1:8000/ready`, and its development API documentation is `http://127.0.0.1:8000/docs`.
+Leave this terminal running. The API listens at `http://127.0.0.1:8000`. Check that it is ready at `http://127.0.0.1:8000/ready`.
 
-The local database is created automatically at `backend/data/app.db` the first time the service starts. Do not delete this file if you need to retain local study data.
+## Data and stopping
 
-## Start the frontend
-
-In a **second** PowerShell window, go to the sibling frontend repository (`code/human-agent-frontend`) and follow its [README](../human-agent-frontend/README.md). Open the local site at `http://127.0.0.1:5001`.
-
-## Stop
-
-Press `Ctrl+C` in each terminal. The local SQLite database and participant workspace files remain on disk between runs.
-
-## Hosted deployment
-
-For the DigitalOcean deployment, domain, HTTPS, production environment variables, backups and Docker Compose instructions, see [DEPLOYMENT.md](DEPLOYMENT.md). The hosted setup is separate from the local two-terminal development setup.
+The local SQLite database and participant files are stored under this backend folder. Keep them if you need the local study data. Press `Ctrl+C` in the terminal to stop the backend.
