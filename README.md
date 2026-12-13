@@ -1,5 +1,9 @@
 # Secure Coding Room — Backend
 
+## Participate in the study
+
+To take part in the study, open the [Secure Coding Room](https://securecoding.greengamingexchange.se/).
+
 The backend provides the study API and stores participant sessions. To run the full application, start this service first, then start the frontend in a second terminal using the [frontend README](../human-agent-frontend/README.md).
 
 ## Requirements
